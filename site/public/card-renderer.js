@@ -5,7 +5,7 @@
 (function (global) {
   const YUANZHAN_CONFIG = {
     // 部署完成 Google Apps Script 網頁應用程式後，將網址貼於此處（index.html 與 admin.html 會自動共用）
-    GAS_WEBAPP_URL: "",
+    GAS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbyfegdBux02u4rgvLMNYKMDIea2WfIaDJ6I2HU0JQgvuarI6s23mIsCMSSawpxePmGA/exec",
     SPREADSHEET_URL: "https://docs.google.com/spreadsheets/d/1W8RH9KOsUM1D6xiKGA8n0T49FcYhBGGx8tDm0O9p1Nw/edit",
     DEFAULT_PASSCODE: "20278888",
     STORAGE_KEY: "yuanzhan_2027_goals_draft_v1",
