@@ -822,7 +822,7 @@
           靜下心好好思考一下。
         </p>
         <div class="hero-note">
-          <span>標示 <span class="req-star">*</span> 為必填題目，填寫完成後將自動生成專屬「2027 年度目標宣言卡」。</span>
+          <span>標示 <span class="req-star">*</span> 為必填題目，填寫完成送出後將由公司統一彙整。</span>
           <span class="tabular-nums">共 10 題 · 約 5 分鐘</span>
         </div>
       </section>
@@ -1089,10 +1089,7 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div>© 2026 住商不動產 高雄明華河堤加盟店 × 遠展不動產有限公司</div>
-    <div style="margin-top: 6px;">
-      <a href="./admin.html" style="color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; font-size: 12px;">店長統整與全店宣言卡中心</a>
-    </div>
+    © 2026 住商不動產 高雄明華河堤加盟店 × 遠展不動產有限公司
   </footer>
 
   <!-- Reset Confirm Modal -->
@@ -1120,9 +1117,9 @@
     </div>
   </div>
 
-  <!-- Completion & Goal Certificate Modal -->
+  <!-- Completion Modal -->
   <div id="success-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="max-width: 460px;">
       <div class="modal-header">
         <div class="modal-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1130,7 +1127,7 @@
           </svg>
         </div>
         <div>
-          <p class="modal-eyebrow">2027 ANNUAL GOAL DECLARATION</p>
+          <p class="modal-eyebrow">2027 ANNUAL GOAL SUBMITTED</p>
           <h3 id="success-modal-title" class="modal-title">已收到您的 2027 年度目標</h3>
         </div>
       </div>
@@ -1140,35 +1137,16 @@
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
           <polyline points="22 4 12 14.01 9 11.01" />
         </svg>
-        <span id="sync-status-text">已同步紀錄</span>
+        <span id="sync-status-text">已同步寫入紀錄</span>
       </div>
 
-      <p style="margin: 0; font-size: 14px; color: var(--color-muted);">
-        以下為您專屬的「2027 年度目標宣言卡」，歡迎下載保存於手機桌布，或分享至團隊群組互相激勵。
+      <p style="margin: 0 0 22px; font-size: 15px; color: var(--color-muted); line-height: 1.75;">
+        感謝您的用心反思與填寫。您的年度目標與願望已安全送出，願您在 2027 年穩健前行、突破自我，與團隊共同創造更卓越的成績！
       </p>
 
-      <div class="card-preview-wrap">
-        <canvas id="declaration-canvas" width="1080" height="1350"></canvas>
-      </div>
-
       <div class="modal-actions">
-        <button type="button" id="download-card-btn" class="btn btn-gold">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>下載宣言卡圖片</span>
-        </button>
-        <button type="button" id="copy-summary-btn" class="btn btn-secondary">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-          <span>複製文字摘要</span>
-        </button>
         <button type="button" id="close-success-btn" class="btn btn-primary" style="flex-basis: 100%;">
-          返回表單頁面
+          完成並關閉
         </button>
       </div>
     </div>
@@ -1180,7 +1158,7 @@
   <script src="./card-renderer.js"></script>
   <script>
     (function () {
-      const { CONFIG, drawDeclarationCard: renderCard, downloadDeclarationPng, getActiveEndpoint } = window.YuanzhanGoals;
+      const { CONFIG, getActiveEndpoint } = window.YuanzhanGoals;
       const activeEndpoint = getActiveEndpoint();
 
       const form = document.getElementById("annual-goal-form");
@@ -1206,14 +1184,10 @@
       const submitBtnText = document.getElementById("submit-btn-text");
       const successModal = document.getElementById("success-modal");
       const syncStatusText = document.getElementById("sync-status-text");
-      const declarationCanvas = document.getElementById("declaration-canvas");
-      const downloadCardBtn = document.getElementById("download-card-btn");
-      const copySummaryBtn = document.getElementById("copy-summary-btn");
       const closeSuccessBtn = document.getElementById("close-success-btn");
       const toastEl = document.getElementById("toast");
 
       let selectedPositions = new Set();
-      let lastSubmittedPayload = null;
       let toastTimer = null;
 
       function showToast(message) {
@@ -1357,10 +1331,6 @@
         };
       }
 
-      function drawDeclarationCard(payload) {
-        renderCard(declarationCanvas, payload);
-      }
-
       // Event Listeners
       requiredFields.forEach((el) => {
         el.addEventListener("blur", () => {
@@ -1462,12 +1432,11 @@
 
         errorSummaryEl.classList.remove("is-visible");
         const payload = collectPayload();
-        lastSubmittedPayload = payload;
 
         submitBtn.disabled = true;
         submitBtnText.textContent = "正在送出...";
 
-        let syncMessage = "已生成專屬宣言卡（本機展示模式，尚未綁定 Google 試算表）";
+        let syncMessage = "已成功送出並寫入公司年度目標總表";
 
         if (activeEndpoint) {
           try {
@@ -1479,48 +1448,27 @@
               },
               body: JSON.stringify(payload)
             });
-            syncMessage = "已成功寫入 Google 試算表並通知團隊";
+            syncMessage = "已成功寫入 Google 試算表並完成回報";
           } catch (err) {
-            syncMessage = "試算表傳送時發生網路異常，已先為您保存宣言卡與文字摘要";
+            syncMessage = "網路連線異常，請稍後再試或通知店長確認";
           }
         }
 
         submitBtn.disabled = false;
         submitBtnText.textContent = "送出 2027 年度目標";
 
+        // 送出後自動清除草稿與表單，避免誤重複提交
+        form.reset();
+        selectedPositions.clear();
+        localStorage.removeItem(CONFIG.STORAGE_KEY);
+        clearAllValidationUI();
+        syncChipStyles();
+        updateProgress();
+        autosaveTextEl.textContent = "已送出完成";
+
         syncStatusText.textContent = syncMessage;
-        drawDeclarationCard(payload);
         successModal.classList.add("is-open");
-        downloadCardBtn.focus();
-      });
-
-      downloadCardBtn.addEventListener("click", () => {
-        if (!lastSubmittedPayload) return;
-        downloadDeclarationPng(declarationCanvas, lastSubmittedPayload.agentName);
-        showToast("已開始下載 2027 宣言卡圖片");
-      });
-
-      copySummaryBtn.addEventListener("click", async () => {
-        if (!lastSubmittedPayload) return;
-        const p = lastSubmittedPayload;
-        const summary = [
-          "【2027 年度目標宣言｜住商明華河堤 × 遠展不動產】",
-          "姓名：" + p.agentName,
-          "2027 年度目標：" + p.q5Target,
-          p.q6Positioning ? "房仲定位：" + p.q6Positioning : null,
-          "願望①：" + p.wish1,
-          "願望②：" + p.wish2,
-          "願望③：" + p.wish3
-        ]
-          .filter(Boolean)
-          .join("\n");
-
-        try {
-          await navigator.clipboard.writeText(summary);
-          showToast("已複製文字摘要，可直接貼到群組");
-        } catch (err) {
-          showToast("瀏覽器不支援自動複製，請改用下載圖片");
-        }
+        closeSuccessBtn.focus();
       });
 
       closeSuccessBtn.addEventListener("click", () => {

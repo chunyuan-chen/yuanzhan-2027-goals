@@ -461,6 +461,14 @@
           <input id="search-input" class="input-control" type="search" placeholder="搜尋夥伴姓名、業績目標或房仲定位..." />
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="batch-print-btn" type="button" class="btn btn-secondary" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>整批列印全店宣言卡</span>
+          </button>
           <button id="batch-download-btn" type="button" class="btn btn-gold" disabled>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -480,10 +488,10 @@
     </section>
 
     <!-- Manual / Quick Card Generator for Any Agent -->
-    <section class="card">
-      <span class="eyebrow">QUICK CARD STUDIO</span>
-      <h2 style="margin: 6px 0 6px; font-size: 20px; color: var(--color-primary);">店長快速代產／客製任一夥伴宣言卡</h2>
-      <p class="page-desc">若需要幫尚未填表的夥伴補製宣言卡，或微調文字後重新出圖，可直接在下方輸入並一鍵預覽與下載。</p>
+    <section id="editor-section" class="card">
+      <span class="eyebrow">MANAGER REVIEW &amp; CARD STUDIO</span>
+      <h2 style="margin: 6px 0 6px; font-size: 20px; color: var(--color-primary);">店長審閱微調與宣言卡出圖</h2>
+      <p class="page-desc">點選上方任一夥伴的「微調文字」即可自動帶入此區潤飾內容，調整完後直接預覽、下載 PNG 或送出列印。</p>
 
       <div class="quick-gen-grid">
         <div>
@@ -534,8 +542,9 @@
       <div class="preview-canvas-wrap">
         <canvas id="preview-canvas" width="1080" height="1350"></canvas>
       </div>
-      <div style="display: flex; gap: 10px;">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <button id="modal-download-btn" type="button" class="btn btn-gold" style="flex: 1;">下載 PNG 宣言卡圖片</button>
+        <button id="modal-print-btn" type="button" class="btn btn-primary" style="flex: 1;">直接列印此張宣言卡</button>
       </div>
     </div>
   </div>
@@ -557,6 +566,7 @@
       const statLatestEl = document.getElementById("stat-latest");
       const searchInput = document.getElementById("search-input");
       const agentsGrid = document.getElementById("agents-grid");
+      const batchPrintBtn = document.getElementById("batch-print-btn");
       const batchDownloadBtn = document.getElementById("batch-download-btn");
       const batchCanvas = document.getElementById("batch-canvas");
 
@@ -564,6 +574,7 @@
       const previewTitle = document.getElementById("preview-modal-title");
       const previewCanvas = document.getElementById("preview-canvas");
       const modalDownloadBtn = document.getElementById("modal-download-btn");
+      const modalPrintBtn = document.getElementById("modal-print-btn");
       const closePreviewBtn = document.getElementById("close-preview-btn");
 
       const manualPreviewBtn = document.getElementById("manual-preview-btn");
@@ -602,6 +613,7 @@
         statCountEl.textContent = String(allItems.length);
         statLatestEl.textContent = allItems.length > 0 ? allItems[0].agentName : "—";
         batchDownloadBtn.disabled = filtered.length === 0;
+        batchPrintBtn.disabled = filtered.length === 0;
 
         if (filtered.length === 0) {
           agentsGrid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">目前沒有符合條件的夥伴回覆資料。</div>';
@@ -636,10 +648,21 @@
               '</div>' +
             '</details>' +
             '<div class="agent-actions">' +
+              '<button type="button" class="btn btn-secondary btn-edit">微調文字</button>' +
               '<button type="button" class="btn btn-secondary btn-preview">預覽宣言卡</button>' +
               '<button type="button" class="btn btn-primary btn-download">下載 PNG</button>' +
             '</div>';
 
+          card.querySelector(".btn-edit").addEventListener("click", () => {
+            document.getElementById("m-name").value = item.agentName || "";
+            document.getElementById("m-target").value = item.q5Target || "";
+            document.getElementById("m-pos").value = item.q6Positioning || "";
+            document.getElementById("m-w1").value = item.wish1 || "";
+            document.getElementById("m-w2").value = item.wish2 || "";
+            document.getElementById("m-w3").value = item.wish3 || "";
+            document.getElementById("editor-section").scrollIntoView({ behavior: "smooth", block: "start" });
+            setStatus("info", "已將「" + (item.agentName || "夥伴") + "」的內容帶入下方編輯區，調整完成後點擊「預覽並下載這張宣言卡」即可出圖。");
+          });
           card.querySelector(".btn-preview").addEventListener("click", () => openPreview(item));
           card.querySelector(".btn-download").addEventListener("click", () => {
             drawDeclarationCard(batchCanvas, item);
@@ -711,6 +734,39 @@
           loadBtn.disabled = false;
         }
       }
+
+      function printCards(items) {
+        const win = window.open("", "_blank");
+        if (!win) {
+          setStatus("error", "瀏覽器封鎖了列印視窗，請允許此網站開啟彈出視窗後再試一次。");
+          return;
+        }
+        const imagesHtml = items.map((item) => {
+          drawDeclarationCard(batchCanvas, item);
+          const dataUrl = batchCanvas.toDataURL("image/png");
+          return '<div class="print-page"><img src="' + dataUrl + '" alt="2027 年度目標宣言卡" /></div>';
+        }).join("");
+
+        win.document.write(
+          '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>列印 2027 年度目標宣言卡</title>' +
+          '<style>@page{size:A4 portrait;margin:10mm;}body{margin:0;background:#fff;}' +
+          '.print-page{page-break-after:always;display:flex;align-items:center;justify-content:center;height:277mm;}' +
+          '.print-page:last-child{page-break-after:auto;}' +
+          '.print-page img{max-width:100%;max-height:100%;object-fit:contain;}</style></head>' +
+          '<body>' + imagesHtml + '<script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>'
+        );
+        win.document.close();
+      }
+
+      batchPrintBtn.addEventListener("click", () => {
+        if (allItems.length === 0) return;
+        printCards(allItems);
+      });
+
+      modalPrintBtn.addEventListener("click", () => {
+        if (!currentPreviewItem) return;
+        printCards([currentPreviewItem]);
+      });
 
       batchDownloadBtn.addEventListener("click", async () => {
         if (allItems.length === 0) return;
