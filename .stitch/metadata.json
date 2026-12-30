@@ -1,0 +1,167 @@
+{
+  "name": "projects/9164242995681690795",
+  "projectId": "9164242995681690795",
+  "title": "住商明華河堤 × 遠展不動產｜2027年度目標",
+  "visibility": "PRIVATE",
+  "createTime": "2026-12-30T05:06:08.600378Z",
+  "updateTime": "2026-12-30T05:07:24.930782Z",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "MCP",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "OUTFIT",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#0f3d2e",
+    "headlineFont": "OUTFIT",
+    "bodyFont": "OUTFIT",
+    "labelFont": "JETBRAINS_MONO",
+    "namedColors": {
+      "secondary_fixed_dim": "#e8c176",
+      "on_primary_fixed_variant": "#234f3f",
+      "on_secondary_container": "#785a19",
+      "on_primary_container": "#7ba894",
+      "tertiary_container": "#602200",
+      "on_secondary": "#ffffff",
+      "surface": "#fbf9f4",
+      "on_tertiary": "#ffffff",
+      "surface_variant": "#e4e2dd",
+      "error": "#ba1a1a",
+      "on_primary": "#ffffff",
+      "secondary": "#775a19",
+      "tertiary_fixed_dim": "#ffb595",
+      "on_tertiary_fixed": "#351000",
+      "on_secondary_fixed_variant": "#5d4200",
+      "primary_fixed": "#beedd7",
+      "surface_bright": "#fbf9f4",
+      "surface_container_lowest": "#ffffff",
+      "on_primary_fixed": "#002116",
+      "tertiary": "#3d1300",
+      "on_secondary_fixed": "#261900",
+      "secondary_fixed": "#ffdea4",
+      "tertiary_fixed": "#ffdbcc",
+      "primary_fixed_dim": "#a2d1bb",
+      "on_background": "#1b1c19",
+      "background": "#fbf9f4",
+      "primary_container": "#0f3d2e",
+      "surface_dim": "#dbdad5",
+      "secondary_container": "#fdd487",
+      "on_error_container": "#93000a",
+      "outline": "#717974",
+      "on_error": "#ffffff",
+      "inverse_surface": "#30312e",
+      "on_surface": "#1b1c19",
+      "surface_tint": "#3b6756",
+      "inverse_primary": "#a2d1bb",
+      "primary": "#00261a",
+      "surface_container": "#f0eee9",
+      "on_tertiary_container": "#ee814c",
+      "on_surface_variant": "#414944",
+      "outline_variant": "#c0c8c3",
+      "inverse_on_surface": "#f2f1ec",
+      "surface_container_low": "#f5f3ee",
+      "surface_container_highest": "#e4e2dd",
+      "on_tertiary_fixed_variant": "#7c2e00",
+      "surface_container_high": "#eae8e3",
+      "error_container": "#ffdad6"
+    },
+    "designMd": "---\nname: Warm Editorial Wealth Advisory\ncolors:\n  surface: '#fbf9f4'\n  surface-dim: '#dbdad5'\n  surface-bright: '#fbf9f4'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f5f3ee'\n  surface-container: '#f0eee9'\n  surface-container-high: '#eae8e3'\n  surface-container-highest: '#e4e2dd'\n  on-surface: '#1b1c19'\n  on-surface-variant: '#414944'\n  inverse-surface: '#30312e'\n  inverse-on-surface: '#f2f1ec'\n  outline: '#717974'\n  outline-variant: '#c0c8c3'\n  surface-tint: '#3b6756'\n  primary: '#00261a'\n  on-primary: '#ffffff'\n  primary-container: '#0f3d2e'\n  on-primary-container: '#7ba894'\n  inverse-primary: '#a2d1bb'\n  secondary: '#775a19'\n  on-secondary: '#ffffff'\n  secondary-container: '#fdd487'\n  on-secondary-container: '#785a19'\n  tertiary: '#3d1300'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#602200'\n  on-tertiary-container: '#ee814c'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#beedd7'\n  primary-fixed-dim: '#a2d1bb'\n  on-primary-fixed: '#002116'\n  on-primary-fixed-variant: '#234f3f'\n  secondary-fixed: '#ffdea4'\n  secondary-fixed-dim: '#e8c176'\n  on-secondary-fixed: '#261900'\n  on-secondary-fixed-variant: '#5d4200'\n  tertiary-fixed: '#ffdbcc'\n  tertiary-fixed-dim: '#ffb595'\n  on-tertiary-fixed: '#351000'\n  on-tertiary-fixed-variant: '#7c2e00'\n  background: '#fbf9f4'\n  on-background: '#1b1c19'\n  surface-variant: '#e4e2dd'\ntypography:\n  headline-lg:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 36px\n    fontWeight: '600'\n    lineHeight: 44px\n    letterSpacing: -0.02em\n  headline-lg-mobile:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 28px\n    fontWeight: '600'\n    lineHeight: 36px\n    letterSpacing: -0.015em\n  headline-md:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n    letterSpacing: -0.01em\n  headline-sm:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 26px\n  body-lg:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 26px\n  body-md:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-lg:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n  label-md:\n    fontFamily: Outfit, 'Noto Sans TC', sans-serif\n    fontSize: 13px\n    fontWeight: '500'\n    lineHeight: 18px\n  mono-numeral:\n    fontFamily: '''JetBrains Mono'', monospace'\n    fontSize: 13px\n    fontWeight: '500'\n    lineHeight: 18px\n    letterSpacing: 0.06em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1rem\n  margin: 1.5rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n---\n\n## Brand & Style\n\nThis design system establishes a warm editorial wealth-advisory aesthetic tailored for a premier Taiwan real estate brokerage (\"住商不動產 高雄明華河堤加盟店 × 遠展不動產\"). It speaks to discerning property buyers, sellers, and investors in Kaohsiung who expect private-banking discretion, institutional rigor, and bespoke guidance.\n\nThe visual language blends **Minimalism** with **Editorial Precision**:\n- **Calm Authority:** Generous breathing room, disciplined single-column pacing, and restrained ornamentation evoke the composed confidence of a wealth-management briefing.\n- **Tactile Paper & Ink:** Warm off-white surfaces and crisp hairline borders replace heavy drop shadows, creating the feel of fine stationery.\n- **Zero Visual Noise:** Minimalist 1.5px stroke line icons are used exclusively for functional clarity; emojis and decorative clutter are strictly prohibited.\n\n## Colors\n\nThe palette is anchored in warm, archival neutrals and deep botanical tones:\n\n- **Canvas & Surfaces:** Use **Warm Alabaster (`#FBF9F4`)** for the primary page background and **Pure Paper (`#FFFFFF`)** for elevated cards and input surfaces.\n- **Borders & Dividers:** Use **Hairline Sand (`#E2DDD2`)** for 1px card borders, input outlines, and subtle horizontal rules.\n- **Primary Brand & Actions:** Use **Deep Forest Emerald (`#0F3D2E`)** for the sticky header background, primary CTA buttons, and active selection states.\n- **Editorial Accents:** Use **Champagne Gold (`#C9A45C`)** for the 2px sticky header bottom border, section number badges, and subtle focus/active highlights.\n- **Typography:** Use **Charcoal Ink (`#2B2B2B`)** for all primary headings and body copy—never pure black (`#000000`). Use **Muted Stone (`#666662`)** for helper text, captions, and secondary metadata.\n- **Semantic Indicators:** Use **Muted Terracotta (`#C86432`)** for required-field asterisks (`*`) and validation alerts.\n\n## Typography\n\nThe typographic system pairs **Outfit** with **Noto Sans TC** as the unified sans-serif stack for all headings, body copy, and bilingual Traditional Chinese / English labels. This ensures seamless baseline alignment and consistent stroke weight across mixed-script content.\n\n**JetBrains Mono** is reserved strictly for numerical identifiers—such as section indices (`01`–`06`), years (`2026`, `2027`), and tabular figures—reinforcing an editorial, wealth-advisory cadence.\n\n- **Bilingual Readability:** Maintain generous line-height (`1.6x` on body copy) to accommodate Traditional Chinese character density.\n- **Responsive Scaling:** `headline-lg` scales down to `headline-lg-mobile` (`28px`) below `640px` to preserve comfortable single-column reading on mobile devices.\n\n## Layout & Spacing\n\nThis design system uses a **Fixed-Width Single-Column Editorial Layout** (`max-width: 760px`) centered within the Warm Alabaster (`#FBF9F4`) viewport. Concentrating all questionnaire content into a single, disciplined column eliminates visual scanning fatigue and mirrors the pacing of a printed advisory dossier.\n\n- **Desktop (`>= 768px`):** The 760px column sits centered with `space-xl` (`2.5rem`) vertical rhythm between section cards and `space-lg` (`1.5rem`) internal card padding.\n- **Tablet & Mobile (`< 768px`):** The column fluidly fills the viewport with `margin` (`1.5rem` on tablet, `1rem` on mobile) outer padding. Internal card padding tightens to `space-md` (`1rem`) on narrow screens, while vertical gaps between cards remain `space-lg` (`1.5rem`) to preserve clear section separation.\n\n## Elevation & Depth\n\nHierarchy is conveyed through **Low-Contrast Outlines** and tonal surface separation rather than drop shadows:\n\n- **Surface Separation:** Pure Paper (`#FFFFFF`) cards sit directly on the Warm Alabaster (`#FBF9F4`) canvas, defined by a crisp `1px solid #E2DDD2` (Hairline Sand) border.\n- **Sticky Header:** The Deep Forest Emerald (`#0F3D2E`) sticky header remains anchored at the top of the viewport, separated from scrolling content by a `2px solid #C9A45C` (Champagne Gold) bottom border.\n- **No Heavy Shadows:** Avoid ambient or elevated drop shadows on cards and inputs to maintain a flat, archival stationery feel.\n\n## Shapes\n\nThe shape language uses a **Rounded (`2`)** profile that softens the editorial grid without feeling casual:\n\n- **Cards & Containers (`rounded-lg`):** Use `1rem` (`16px`) border radius on all Pure Paper questionnaire cards.\n- **Inputs & Buttons (`rounded`):** Use `0.5rem` (`8px`) border radius for text inputs, select boxes, and primary/secondary buttons.\n- **Badges & Chips (`rounded-xl` / pill):** Use `1.5rem` (`24px`) or full pill radius for numbered section badges (`01`–`06`) and selectable option chips.\n\n## Components\n\nAll UI components must adhere to the Warm Alabaster, Pure Paper, Deep Forest Emerald, and Champagne Gold token system, using **1.5px stroke minimalist line icons** exclusively and **zero emojis**.\n\n- **Sticky Header:** Full-width Deep Forest Emerald (`#0F3D2E`) bar with a `2px` Champagne Gold (`#C9A45C`) bottom border. Displays the dual-brand wordmark (\"住商不動產 高雄明華河堤加盟店 × 遠展不動產\") in crisp white/alabaster typography.\n- **Editorial Cards:** Pure Paper (`#FFFFFF`) background, `1px solid #E2DDD2` border, `16px` border radius, and `24px` (`space-lg`) internal padding. Each card begins with a Champagne Gold (`#C9A45C`) numbered badge in `JetBrains Mono` (`01`–`06`).\n- **Buttons:**\n  - *Primary CTA:* Deep Forest Emerald (`#0F3D2E`) fill, Pure Paper (`#FFFFFF`) text, `8px` radius, `14px 24px` padding. Hover state darkens slightly or adds a subtle Champagne Gold (`#C9A45C`) border highlight.\n  - *Secondary / Ghost:* Transparent fill, `1px solid #E2DDD2` border, Charcoal Ink (`#2B2B2B`) text.\n- **Input Fields:** Pure Paper (`#FFFFFF`) fill, `1px solid #E2DDD2` border, `8px` radius, Charcoal Ink (`#2B2B2B`) text, and Muted Stone (`#666662`) placeholder/helper text. Focus state transitions border to Deep Forest Emerald (`#0F3D2E`). Required labels append a Muted Terracotta (`#C86432`) asterisk (`*`).\n- **Checkboxes, Radio Buttons & Chips:** Unselected states use `1px solid #E2DDD2` borders on Pure Paper (`#FFFFFF`). Selected states fill with Deep Forest Emerald (`#0F3D2E`) and Pure Paper (`#FFFFFF`) checkmarks/text, or highlight with a `1px solid #0F3D2E` border and subtle warm tint.\n- **Lists:** Clean vertical stacks with `space-sm` (`0.5rem`) or `space-md` (`1rem`) gaps, optionally separated by `1px solid #E2DDD2` hairline dividers.",
+    "colorVariant": "FIDELITY",
+    "overridePrimaryColor": "#0f3d2e",
+    "overrideSecondaryColor": "#c9a45c",
+    "overrideTertiaryColor": "#c86432",
+    "overrideNeutralColor": "#fbf9f4",
+    "spacingScale": 2,
+    "typography": {
+      "headline-sm": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "26px"
+      },
+      "body-lg": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "26px"
+      },
+      "headline-lg": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "36px",
+        "fontWeight": "600",
+        "lineHeight": "44px",
+        "letterSpacing": "-0.02em"
+      },
+      "label-md": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "18px"
+      },
+      "body-md": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "24px"
+      },
+      "mono-numeral": {
+        "fontFamily": "'JetBrains Mono', monospace",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "18px",
+        "letterSpacing": "0.06em"
+      },
+      "label-lg": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px"
+      },
+      "headline-md": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px",
+        "letterSpacing": "-0.01em"
+      },
+      "body-sm": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "headline-lg-mobile": {
+        "fontFamily": "Outfit, 'Noto Sans TC', sans-serif",
+        "fontSize": "28px",
+        "fontWeight": "600",
+        "lineHeight": "36px",
+        "letterSpacing": "-0.015em"
+      }
+    },
+    "spacing": {
+      "gutter": "1rem",
+      "space-xs": "0.25rem",
+      "space-lg": "1.5rem",
+      "margin": "1.5rem",
+      "space-md": "1rem",
+      "space-xl": "2.5rem",
+      "space-sm": "0.5rem"
+    },
+    "headlineFontFamily": "Outfit",
+    "bodyFontFamily": "Outfit",
+    "labelFontFamily": "JetBrains Mono"
+  },
+  "screens": {
+    "index": {
+      "id": "9f0e546d15ea48e4ac43a0bf889f2cd3",
+      "sourceScreen": "projects/9164242995681690795/screens/9f0e546d15ea48e4ac43a0bf889f2cd3",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 4622
+    }
+  },
+  "metadata": {
+    "userRole": "OWNER"
+  }
+}
