@@ -1089,7 +1089,10 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    © 2026 住商不動產 高雄明華河堤加盟店 × 遠展不動產有限公司
+    <div>© 2026 住商不動產 高雄明華河堤加盟店 × 遠展不動產有限公司</div>
+    <div style="margin-top: 6px;">
+      <a href="./admin.html" style="color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; font-size: 12px;">店長統整與全店宣言卡中心</a>
+    </div>
   </footer>
 
   <!-- Reset Confirm Modal -->
@@ -1174,23 +1177,11 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="./card-renderer.js"></script>
   <script>
     (function () {
-      /**
-       * === Google 試算表串接設定 ===
-       * 請依 README.md 步驟部署 google-apps-script/Code.gs，
-       * 將產生的網頁應用程式網址貼到下方 GAS_WEBAPP_URL 引號內即可啟用自動寫入 Google 試算表。
-       * 留空時會以「展示模式」運作（仍可正常驗證並下載 2027 年度宣言卡）。
-       */
-      const CONFIG = {
-        GAS_WEBAPP_URL: "",
-        STORAGE_KEY: "yuanzhan_2027_goals_draft_v1",
-        BRAND_NAME: "住商不動產 高雄明華河堤加盟店 × 遠展不動產"
-      };
-
-      // 允許透過網址參數 ?endpoint=... 臨時指定接收端點
-      const urlParams = new URLSearchParams(window.location.search);
-      const activeEndpoint = (urlParams.get("endpoint") || CONFIG.GAS_WEBAPP_URL || "").trim();
+      const { CONFIG, drawDeclarationCard: renderCard, downloadDeclarationPng, getActiveEndpoint } = window.YuanzhanGoals;
+      const activeEndpoint = getActiveEndpoint();
 
       const form = document.getElementById("annual-goal-form");
       const requiredFields = Array.from(form.querySelectorAll('[data-required="true"]'));
@@ -1366,179 +1357,8 @@
         };
       }
 
-      // Draw 1080x1350 Forest Gold Declaration Card
       function drawDeclarationCard(payload) {
-        const canvas = declarationCanvas;
-        const ctx = canvas.getContext("2d");
-        const W = canvas.width;
-        const H = canvas.height;
-
-        // Background: Deep Forest Emerald
-        ctx.fillStyle = "#0F3D2E";
-        ctx.fillRect(0, 0, W, H);
-
-        // Subtle outer gold frame
-        ctx.strokeStyle = "#C9A45C";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(42, 42, W - 84, H - 84);
-
-        ctx.strokeStyle = "rgba(201, 164, 92, 0.35)";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(56, 56, W - 112, H - 112);
-
-        // Top Eyebrow
-        ctx.fillStyle = "#C9A45C";
-        ctx.font = '600 22px "JetBrains Mono", monospace';
-        ctx.textAlign = "center";
-        ctx.fillText("YEAR-END DECLARATION · 2027", W / 2, 126);
-
-        // Brand Name
-        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
-        ctx.font = '500 24px "Noto Sans TC", "PingFang TC", sans-serif';
-        ctx.fillText(CONFIG.BRAND_NAME, W / 2, 168);
-
-        // Divider
-        ctx.strokeStyle = "rgba(201, 164, 92, 0.55)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 140, 204);
-        ctx.lineTo(W / 2 + 140, 204);
-        ctx.stroke();
-
-        // Main Title
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = '700 58px "Outfit", "Noto Sans TC", sans-serif';
-        ctx.fillText("2027 年度目標宣言", W / 2, 286);
-
-        // Agent Name Pill
-        ctx.fillStyle = "#E5C77B";
-        ctx.font = '600 34px "Noto Sans TC", "PingFang TC", sans-serif';
-        ctx.fillText(payload.agentName + "  專員", W / 2, 348);
-
-        // Inner Warm Paper Card
-        const cardX = 96;
-        const cardY = 400;
-        const cardW = W - 192;
-        const cardH = 770;
-        const r = 24;
-
-        ctx.fillStyle = "#FBF9F4";
-        ctx.beginPath();
-        ctx.moveTo(cardX + r, cardY);
-        ctx.arcTo(cardX + cardW, cardY, cardX + cardW, cardY + cardH, r);
-        ctx.arcTo(cardX + cardW, cardY + cardH, cardX, cardY + cardH, r);
-        ctx.arcTo(cardX, cardY + cardH, cardX, cardY, r);
-        ctx.arcTo(cardX, cardY, cardX + cardW, cardY, r);
-        ctx.closePath();
-        ctx.fill();
-
-        // Target Block
-        ctx.textAlign = "left";
-        let cursorY = cardY + 68;
-        const padX = cardX + 56;
-        const contentW = cardW - 112;
-
-        ctx.fillStyle = "#A8833B";
-        ctx.font = '600 20px "JetBrains Mono", monospace';
-        ctx.fillText("2027 ANNUAL TARGET", padX, cursorY);
-
-        cursorY += 58;
-        ctx.fillStyle = "#0F3D2E";
-        ctx.font = '700 52px "Outfit", "Noto Sans TC", sans-serif';
-        ctx.fillText(payload.q5Target || "—", padX, cursorY);
-
-        // Positioning
-        cursorY += 52;
-        ctx.strokeStyle = "#E2DDD2";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(padX, cursorY);
-        ctx.lineTo(padX + contentW, cursorY);
-        ctx.stroke();
-
-        cursorY += 44;
-        ctx.fillStyle = "#A8833B";
-        ctx.font = '600 20px "JetBrains Mono", monospace';
-        ctx.fillText("AGENT POSITIONING", padX, cursorY);
-
-        cursorY += 40;
-        ctx.fillStyle = "#2B2B2B";
-        ctx.font = '500 25px "Noto Sans TC", "PingFang TC", sans-serif';
-        cursorY = drawWrappedText(ctx, payload.q6Positioning || "專注專業，穩健深耕", padX, cursorY, contentW, 38, 2);
-
-        // Wishes
-        cursorY += 26;
-        ctx.strokeStyle = "#E2DDD2";
-        ctx.beginPath();
-        ctx.moveTo(padX, cursorY);
-        ctx.lineTo(padX + contentW, cursorY);
-        ctx.stroke();
-
-        cursorY += 44;
-        ctx.fillStyle = "#A8833B";
-        ctx.font = '600 20px "JetBrains Mono", monospace';
-        ctx.fillText("2027 THREE WISHES", padX, cursorY);
-
-        const wishes = [
-          { num: "01", text: payload.wish1 },
-          { num: "02", text: payload.wish2 },
-          { num: "03", text: payload.wish3 }
-        ];
-
-        cursorY += 44;
-        wishes.forEach((w) => {
-          ctx.fillStyle = "#0F3D2E";
-          ctx.font = '700 22px "JetBrains Mono", monospace';
-          ctx.fillText(w.num, padX, cursorY);
-
-          ctx.fillStyle = "#2B2B2B";
-          ctx.font = '500 25px "Noto Sans TC", "PingFang TC", sans-serif';
-          const nextY = drawWrappedText(ctx, w.text, padX + 48, cursorY, contentW - 48, 36, 2);
-          cursorY = nextY + 18;
-        });
-
-        // Bottom Footer on Card
-        ctx.textAlign = "center";
-        ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
-        ctx.font = '400 20px "JetBrains Mono", monospace';
-        ctx.fillText("SIGNED ON " + payload.submittedAt, W / 2, H - 96);
-      }
-
-      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
-        const chars = Array.from(String(text || ""));
-        let line = "";
-        let lineCount = 0;
-        let currentY = y;
-
-        for (let i = 0; i < chars.length; i++) {
-          const ch = chars[i];
-          if (ch === "\n") {
-            ctx.fillText(line, x, currentY);
-            line = "";
-            lineCount++;
-            currentY += lineHeight;
-            if (lineCount >= maxLines) return currentY;
-            continue;
-          }
-          const testLine = line + ch;
-          if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
-            lineCount++;
-            if (lineCount >= maxLines) {
-              ctx.fillText(line.slice(0, -1) + "…", x, currentY);
-              return currentY + lineHeight;
-            }
-            ctx.fillText(line, x, currentY);
-            line = ch;
-            currentY += lineHeight;
-          } else {
-            line = testLine;
-          }
-        }
-        if (line) {
-          ctx.fillText(line, x, currentY);
-          currentY += lineHeight;
-        }
-        return currentY;
+        renderCard(declarationCanvas, payload);
       }
 
       // Event Listeners
@@ -1676,11 +1496,7 @@
 
       downloadCardBtn.addEventListener("click", () => {
         if (!lastSubmittedPayload) return;
-        const link = document.createElement("a");
-        const safeName = lastSubmittedPayload.agentName.replace(/[\\/:*?"<>|]/g, "") || "夥伴";
-        link.download = "2027年度目標宣言_" + safeName + ".png";
-        link.href = declarationCanvas.toDataURL("image/png");
-        link.click();
+        downloadDeclarationPng(declarationCanvas, lastSubmittedPayload.agentName);
         showToast("已開始下載 2027 宣言卡圖片");
       });
 

@@ -13,6 +13,7 @@
 
 ## 4. Sitemap
 - [x] `index.html` — 2027 年度目標互動表單頁（含自動草稿暫存、即時驗證、Google 試算表送出與宣言卡下載）
+- [x] `admin.html` — 店長專用全店統整與宣言卡產生中心（即時讀取 Google 試算表、預覽單張／批次下載全店宣言卡、快速代產）
 
 ## 5. Roadmap
 1. [x] 產生 `index` 主表單視覺稿並建置完整互動功能與 Google Apps Script 串接腳本

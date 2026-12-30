@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店長統整與宣言卡中心｜2027 年度目標｜住商明華河堤 × 遠展不動產</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-bg: #FBF9F4;
+      --color-bg-alt: #F7F5F0;
+      --color-surface: #FFFFFF;
+      --color-surface-muted: #EFECE4;
+      --color-primary: #0F3D2E;
+      --color-primary-hover: #1E5631;
+      --color-primary-deep: #09291E;
+      --color-gold: #C9A45C;
+      --color-gold-soft: #F7EFE0;
+      --color-gold-deep: #A8833B;
+      --color-terracotta: #C86432;
+      --color-terracotta-bg: #FDF4EF;
+      --color-ink: #2B2B2B;
+      --color-muted: #666662;
+      --color-border: #E2DDD2;
+      --color-border-strong: #CFC7B8;
+      --font-sans: "Outfit", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-card: 0 4px 20px rgba(15, 61, 46, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--color-gold);
+      box-shadow: 0 4px 16px rgba(15, 61, 46, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark { width: 28px; height: 28px; color: var(--color-gold); flex-shrink: 0; }
+    .brand-title { font-size: 15px; font-weight: 600; color: #FFFFFF; }
+    .brand-sub { display: block; font-size: 11px; color: rgba(255,255,255,0.72); letter-spacing: 0.06em; }
+
+    .header-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 164, 92, 0.55);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 160ms ease;
+    }
+    .nav-pill:hover { background-color: rgba(201, 164, 92, 0.25); }
+
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--color-gold-deep);
+      text-transform: uppercase;
+    }
+
+    .page-title {
+      margin: 6px 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .page-desc { margin: 0; font-size: 14px; color: var(--color-muted); }
+
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 12px;
+      margin-top: 16px;
+      align-items: end;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-ink);
+      margin-bottom: 6px;
+    }
+
+    .input-control, .textarea-control {
+      width: 100%;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--color-ink);
+      min-height: 44px;
+    }
+    .input-control:focus, .textarea-control:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 160ms ease;
+    }
+    .btn-primary { background-color: var(--color-primary); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background-color: var(--color-primary-hover); }
+    .btn-gold { background-color: var(--color-gold); color: var(--color-primary-deep); }
+    .btn-gold:hover:not(:disabled) { background-color: #D7B46D; }
+    .btn-secondary { background-color: var(--color-surface); border-color: var(--color-border-strong); color: var(--color-ink); }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--color-surface-muted); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Stats & Toolbar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat-box {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .stat-label { font-size: 12px; color: var(--color-muted); }
+    .stat-value {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--color-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box { flex: 1 1 240px; max-width: 360px; }
+
+    /* Agent Cards Grid */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .agent-card {
+      background-color: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .agent-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .agent-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .agent-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-muted);
+    }
+
+    .target-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--color-gold-soft);
+      border: 1px solid rgba(201, 164, 92, 0.55);
+      color: var(--color-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .agent-pos {
+      font-size: 13px;
+      color: var(--color-muted);
+      margin: 0;
+    }
+
+    .wishes-mini {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .details-box {
+      border-top: 1px dashed var(--color-border);
+      padding-top: 10px;
+      font-size: 13px;
+      color: var(--color-ink);
+    }
+    .details-box summary {
+      cursor: pointer;
+      color: var(--color-primary);
+      font-weight: 600;
+      user-select: none;
+    }
+    .details-content {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      white-space: pre-wrap;
+    }
+    .details-content strong { color: var(--color-gold-deep); font-size: 12px; display: block; }
+
+    .agent-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .agent-actions .btn { flex: 1; min-height: 40px; padding: 8px 12px; font-size: 13px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--color-muted);
+      border: 1px dashed var(--color-border-strong);
+      border-radius: 12px;
+      background-color: var(--color-bg);
+    }
+
+    /* Manual / Paste Tabs */
+    .quick-gen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: rgba(15, 61, 46, 0.58);
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--color-surface);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--color-border);
+    }
+    .preview-canvas-wrap {
+      margin: 14px 0 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+    .preview-canvas-wrap canvas { display: block; width: 100%; height: auto; }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .status-banner.is-info { display: block; background-color: var(--color-gold-soft); color: var(--color-primary); }
+    .status-banner.is-error { display: block; background-color: var(--color-terracotta-bg); color: #96411A; }
+
+    .site-footer {
+      border-top: 1px solid var(--color-border);
+      background-color: var(--color-bg-alt);
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 820px) {
+      .connect-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: 1fr; }
+      .agents-grid { grid-template-columns: 1fr; }
+      .quick-gen-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 24V10.5L14 4L24 10.5V24" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          <path d="M10 24V14.5H18V24" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          <path d="M2 24H26" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+        </svg>
+        <div>
+          <span class="brand-title">2027 年度目標｜店長統整與宣言卡中心</span>
+          <span class="brand-sub">住商不動產 高雄明華河堤加盟店 × 遠展不動產</span>
+        </div>
+      </div>
+      <div class="header-links">
+        <a id="sheet-link" class="nav-pill" href="https://docs.google.com/spreadsheets/d/1W8RH9KOsUM1D6xiKGA8n0T49FcYhBGGx8tDm0O9p1Nw/edit" target="_blank" rel="noopener">
+          開啟 Google 試算表
+        </a>
+        <a class="nav-pill" href="./index.html">返回填寫表單</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Cloud Sync Card -->
+    <section class="card">
+      <span class="eyebrow">TEAM SYNC · GOOGLE SHEETS</span>
+      <h1 class="page-title">全店 2027 年度目標統整</h1>
+      <p class="page-desc">連線 Google 試算表即可一次檢視所有夥伴的回覆、逐張預覽宣言卡，或一鍵批次下載全店夥伴的 PNG 宣言卡圖片。</p>
+
+      <div class="connect-grid">
+        <div>
+          <label class="field-label" for="endpoint-input">Google Apps Script 網頁應用程式網址</label>
+          <input id="endpoint-input" class="input-control" type="url" placeholder="https://script.google.com/macros/s/....../exec" />
+        </div>
+        <div>
+          <label class="field-label" for="passcode-input">店長通關密碼</label>
+          <input id="passcode-input" class="input-control" type="password" value="20278888" />
+        </div>
+        <button id="load-btn" type="button" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>載入全店名單</span>
+        </button>
+      </div>
+      <div id="status-banner" class="status-banner" role="status"></div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">已統整夥伴人數</div>
+        <div id="stat-count" class="stat-value">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">最新回覆夥伴</div>
+        <div id="stat-latest" class="stat-value" style="font-size: 20px; font-family: var(--font-sans);">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">宣言卡規格</div>
+        <div class="stat-value" style="font-size: 18px;">1080 × 1350 PNG</div>
+      </div>
+    </section>
+
+    <!-- Agents List -->
+    <section class="card">
+      <div class="toolbar">
+        <div class="search-box">
+          <input id="search-input" class="input-control" type="search" placeholder="搜尋夥伴姓名、業績目標或房仲定位..." />
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="batch-download-btn" type="button" class="btn btn-gold" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>一鍵批次下載全店宣言卡</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="agents-grid" class="agents-grid">
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          尚未載入全店資料。請在上方貼上 Apps Script 網址並點擊「載入全店名單」，或使用下方「快速代產宣言卡」功能。
+        </div>
+      </div>
+    </section>
+
+    <!-- Manual / Quick Card Generator for Any Agent -->
+    <section class="card">
+      <span class="eyebrow">QUICK CARD STUDIO</span>
+      <h2 style="margin: 6px 0 6px; font-size: 20px; color: var(--color-primary);">店長快速代產／客製任一夥伴宣言卡</h2>
+      <p class="page-desc">若需要幫尚未填表的夥伴補製宣言卡，或微調文字後重新出圖，可直接在下方輸入並一鍵預覽與下載。</p>
+
+      <div class="quick-gen-grid">
+        <div>
+          <label class="field-label" for="m-name">夥伴姓名</label>
+          <input id="m-name" class="input-control" type="text" placeholder="例如：陳小明" />
+        </div>
+        <div>
+          <label class="field-label" for="m-target">2027 年度目標</label>
+          <input id="m-target" class="input-control" type="text" placeholder="例如：1,000萬" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label class="field-label" for="m-pos">房仲定位</label>
+          <input id="m-pos" class="input-control" type="text" placeholder="例如：【精耕區域、影音自媒體】深耕明華河堤與農十六" />
+        </div>
+        <div>
+          <label class="field-label" for="m-w1">願望①</label>
+          <input id="m-w1" class="input-control" type="text" placeholder="第一個願望" />
+        </div>
+        <div>
+          <label class="field-label" for="m-w2">願望②</label>
+          <input id="m-w2" class="input-control" type="text" placeholder="第二個願望" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label class="field-label" for="m-w3">願望③</label>
+          <input id="m-w3" class="input-control" type="text" placeholder="第三個願望" />
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="manual-preview-btn" type="button" class="btn btn-primary">預覽並下載這張宣言卡</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden batch canvas -->
+  <canvas id="batch-canvas" width="1080" height="1350" style="display: none;"></canvas>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-dialog">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+          <span class="eyebrow">DECLARATION CARD PREVIEW</span>
+          <h3 id="preview-modal-title" style="margin: 2px 0 0; font-size: 20px; color: var(--color-primary);">宣言卡預覽</h3>
+        </div>
+        <button id="close-preview-btn" type="button" class="btn btn-secondary" style="min-height: 36px; padding: 6px 12px;">關閉</button>
+      </div>
+      <div class="preview-canvas-wrap">
+        <canvas id="preview-canvas" width="1080" height="1350"></canvas>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="modal-download-btn" type="button" class="btn btn-gold" style="flex: 1;">下載 PNG 宣言卡圖片</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    © 2026 住商不動產 高雄明華河堤加盟店 × 遠展不動產有限公司
+  </footer>
+
+  <script src="./card-renderer.js"></script>
+  <script>
+    (function () {
+      const { CONFIG, drawDeclarationCard, downloadDeclarationPng, getActiveEndpoint } = window.YuanzhanGoals;
+
+      const endpointInput = document.getElementById("endpoint-input");
+      const passcodeInput = document.getElementById("passcode-input");
+      const loadBtn = document.getElementById("load-btn");
+      const statusBanner = document.getElementById("status-banner");
+      const statCountEl = document.getElementById("stat-count");
+      const statLatestEl = document.getElementById("stat-latest");
+      const searchInput = document.getElementById("search-input");
+      const agentsGrid = document.getElementById("agents-grid");
+      const batchDownloadBtn = document.getElementById("batch-download-btn");
+      const batchCanvas = document.getElementById("batch-canvas");
+
+      const previewModal = document.getElementById("preview-modal");
+      const previewTitle = document.getElementById("preview-modal-title");
+      const previewCanvas = document.getElementById("preview-canvas");
+      const modalDownloadBtn = document.getElementById("modal-download-btn");
+      const closePreviewBtn = document.getElementById("close-preview-btn");
+
+      const manualPreviewBtn = document.getElementById("manual-preview-btn");
+
+      let allItems = [];
+      let currentPreviewItem = null;
+
+      function setStatus(type, text) {
+        statusBanner.className = "status-banner " + (type === "error" ? "is-error" : "is-info");
+        statusBanner.textContent = text;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function openPreview(item) {
+        currentPreviewItem = item;
+        previewTitle.textContent = (item.agentName || "夥伴") + "｜2027 年度目標宣言卡";
+        drawDeclarationCard(previewCanvas, item);
+        previewModal.classList.add("is-open");
+      }
+
+      function renderList() {
+        const kw = searchInput.value.trim().toLowerCase();
+        const filtered = allItems.filter((item) => {
+          if (!kw) return true;
+          const haystack = [item.agentName, item.q5Target, item.q6Positioning, item.wish1, item.wish2, item.wish3].join(" ").toLowerCase();
+          return haystack.includes(kw);
+        });
+
+        statCountEl.textContent = String(allItems.length);
+        statLatestEl.textContent = allItems.length > 0 ? allItems[0].agentName : "—";
+        batchDownloadBtn.disabled = filtered.length === 0;
+
+        if (filtered.length === 0) {
+          agentsGrid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">目前沒有符合條件的夥伴回覆資料。</div>';
+          return;
+        }
+
+        agentsGrid.innerHTML = "";
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "agent-card";
+          card.innerHTML =
+            '<div class="agent-card-head">' +
+              '<div>' +
+                '<h3 class="agent-name">' + escapeHtml(item.agentName || "未填姓名") + '</h3>' +
+                '<span class="agent-time">' + escapeHtml(item.submittedAt || "") + '</span>' +
+              '</div>' +
+              '<span class="target-badge">' + escapeHtml(item.q5Target || "—") + '</span>' +
+            '</div>' +
+            '<p class="agent-pos">定位：' + escapeHtml(item.q6Positioning || "（未填）") + '</p>' +
+            '<div class="wishes-mini">' +
+              '<div><strong>①</strong> ' + escapeHtml(item.wish1 || "—") + '</div>' +
+              '<div><strong>②</strong> ' + escapeHtml(item.wish2 || "—") + '</div>' +
+              '<div><strong>③</strong> ' + escapeHtml(item.wish3 || "—") + '</div>' +
+            '</div>' +
+            '<details class="details-box">' +
+              '<summary>展開完整 2026 回顧與公司建議</summary>' +
+              '<div class="details-content">' +
+                '<div><strong>一、2026 工作收穫</strong>' + escapeHtml(item.q1Gains || "—") + '</div>' +
+                '<div><strong>二、檢討與 2027 蛻變</strong>' + escapeHtml(item.q2Reflection || "—") + '</div>' +
+                '<div><strong>三、對公司制度建議與協助</strong>' + escapeHtml(item.q3Suggestions || "—") + '</div>' +
+                '<div><strong>四、感謝的夥伴</strong>' + escapeHtml(item.q4Gratitude || "（未填）") + '</div>' +
+              '</div>' +
+            '</details>' +
+            '<div class="agent-actions">' +
+              '<button type="button" class="btn btn-secondary btn-preview">預覽宣言卡</button>' +
+              '<button type="button" class="btn btn-primary btn-download">下載 PNG</button>' +
+            '</div>';
+
+          card.querySelector(".btn-preview").addEventListener("click", () => openPreview(item));
+          card.querySelector(".btn-download").addEventListener("click", () => {
+            drawDeclarationCard(batchCanvas, item);
+            downloadDeclarationPng(batchCanvas, item.agentName);
+          });
+          agentsGrid.appendChild(card);
+        });
+      }
+
+      // JSONP loader (avoids CORS issues with Google Apps Script redirects)
+      function fetchFromGas(endpoint, passcode) {
+        return new Promise((resolve, reject) => {
+          const cbName = "__yuanzhanGasCb_" + Date.now();
+          const script = document.createElement("script");
+          const sep = endpoint.includes("?") ? "&" : "?";
+          const url = endpoint + sep + "key=" + encodeURIComponent(passcode) + "&callback=" + cbName;
+
+          const timer = setTimeout(() => {
+            cleanup();
+            reject(new Error("連線逾時，請確認 Apps Script 已部署為「所有人可存取」"));
+          }, 15000);
+
+          function cleanup() {
+            clearTimeout(timer);
+            delete window[cbName];
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+
+          window[cbName] = (data) => {
+            cleanup();
+            resolve(data);
+          };
+
+          script.onerror = () => {
+            cleanup();
+            reject(new Error("無法讀取網址，請確認 Apps Script 網頁應用程式網址是否正確"));
+          };
+
+          script.src = url;
+          document.body.appendChild(script);
+        });
+      }
+
+      async function loadTeamData() {
+        const endpoint = endpointInput.value.trim();
+        const passcode = passcodeInput.value.trim();
+        if (!endpoint) {
+          setStatus("error", "請先貼上 Google Apps Script 網頁應用程式網址。");
+          return;
+        }
+        try {
+          localStorage.setItem(CONFIG.ENDPOINT_STORAGE_KEY, endpoint);
+        } catch (e) {}
+
+        loadBtn.disabled = true;
+        setStatus("info", "正在從 Google 試算表同步全店名單...");
+
+        try {
+          const res = await fetchFromGas(endpoint, passcode);
+          if (!res || !res.ok) {
+            throw new Error((res && res.error) || "讀取失敗");
+          }
+          allItems = Array.isArray(res.items) ? res.items : [];
+          renderList();
+          setStatus("info", "已成功同步 Google 試算表，共載入 " + allItems.length + " 筆夥伴回覆。");
+        } catch (err) {
+          setStatus("error", String(err.message || err));
+        } finally {
+          loadBtn.disabled = false;
+        }
+      }
+
+      batchDownloadBtn.addEventListener("click", async () => {
+        if (allItems.length === 0) return;
+        batchDownloadBtn.disabled = true;
+        setStatus("info", "開始批次下載 " + allItems.length + " 張夥伴宣言卡，若瀏覽器詢問「允許下載多個檔案」請點選允許...");
+        for (let i = 0; i < allItems.length; i++) {
+          const item = allItems[i];
+          drawDeclarationCard(batchCanvas, item);
+          downloadDeclarationPng(batchCanvas, item.agentName);
+          await new Promise((r) => setTimeout(r, 420));
+        }
+        batchDownloadBtn.disabled = false;
+        setStatus("info", "已完成批次下載 " + allItems.length + " 張宣言卡！");
+      });
+
+      manualPreviewBtn.addEventListener("click", () => {
+        const item = {
+          agentName: document.getElementById("m-name").value.trim() || "夥伴",
+          q5Target: document.getElementById("m-target").value.trim() || "1,000萬",
+          q6Positioning: document.getElementById("m-pos").value.trim() || "精耕區域、穩健成交",
+          wish1: document.getElementById("m-w1").value.trim() || "突破年度業績目標",
+          wish2: document.getElementById("m-w2").value.trim() || "帶家人出國旅遊",
+          wish3: document.getElementById("m-w3").value.trim() || "保持健康與運動習慣",
+          submittedAt: new Date().toLocaleDateString("zh-TW")
+        };
+        openPreview(item);
+      });
+
+      modalDownloadBtn.addEventListener("click", () => {
+        if (!currentPreviewItem) return;
+        downloadDeclarationPng(previewCanvas, currentPreviewItem.agentName);
+      });
+
+      closePreviewBtn.addEventListener("click", () => previewModal.classList.remove("is-open"));
+      previewModal.addEventListener("click", (e) => {
+        if (e.target === previewModal) previewModal.classList.remove("is-open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") previewModal.classList.remove("is-open");
+      });
+
+      loadBtn.addEventListener("click", loadTeamData);
+      searchInput.addEventListener("input", renderList);
+
+      // Init
+      const savedEndpoint = getActiveEndpoint();
+      if (savedEndpoint) {
+        endpointInput.value = savedEndpoint;
+        loadTeamData();
+      }
+    })();
+  </script>
+</body>
+</html>
